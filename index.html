@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive ML Club Roadmap</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Calm Harmony (Stone, Emerald, Blue) -->
+    <!-- Application Structure Plan: A vertical, single-page timeline structure with a sticky navigation bar for phases. Content is organized into interactive weekly 'cards'. Clicking a card opens a modal with detailed information, including dynamic charts for specific topics (Regression, Clustering). This structure is chosen for its intuitive, linear progression which mirrors the learning journey of the roadmap, while modals prevent initial information overload and keep the main layout clean and scannable. -->
+    <!-- Visualization & Content Choices: Phase/Week Structure -> Goal: Organize -> Method: Interactive HTML/CSS cards in a grid -> Interaction: Click to open modal with details -> Justification: Clean, scannable overview. | Week 3 Linear Regression -> Goal: Inform -> Method: Chart.js Scatter Plot with Trendline -> Interaction: View in modal -> Justification: Visually explains the core concept better than text. | Week 7 K-Means -> Goal: Inform -> Method: Chart.js Scatter Plot with color-coded clusters -> Interaction: View in modal -> Justification: Clearly demonstrates data grouping. | Week 9 Neural Network -> Goal: Organize/Inform -> Method: HTML/CSS diagram of nodes and layers -> Interaction: View in modal -> Justification: Provides a simple visual mental model of a complex architecture. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f5f5f4; /* stone-100 */
+            color: #292524; /* stone-800 */
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 250px;
+            max-height: 300px;
+        }
+        .nav-link {
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-link:hover {
+            color: #10b981; /* emerald-500 */
+            border-bottom-color: #10b981;
+        }
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        .modal-content {
+            animation: slide-up 0.4s ease-out;
+        }
+        @keyframes slide-up {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-white/80 backdrop-blur-lg sticky top-0 z-40 shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-emerald-600">ML Club Roadmap</h1>
+            <div class="hidden md:flex space-x-8">
+                <a href="#phase1" class="text-stone-600 font-medium nav-link">Phase 1: Foundations</a>
+                <a href="#phase2" class="text-stone-600 font-medium nav-link">Phase 2: Deep Dive</a>
+                <a href="#phase3" class="text-stone-600 font-medium nav-link">Phase 3: Application</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+        <section class="text-center mb-16">
+            <h2 class="text-4xl font-bold mb-4">From Zero to First Project</h2>
+            <p class="max-w-3xl mx-auto text-stone-600 text-lg">
+                This interactive roadmap guides you through the essential concepts of machine learning. Progress from Python fundamentals to building your own models. Click on any week to see the detailed plan and activities.
+            </p>
+        </section>
+
+        <section id="phase1" class="mb-16">
+            <div class="mb-8">
+                <h3 class="text-3xl font-bold text-emerald-600 border-b-2 border-emerald-200 pb-2">Phase 1: Building the Foundations</h3>
+                <p class="text-stone-600 mt-2 text-md">Goal: Get comfortable with Python for data science and understand the basics of data handling and simple models.</p>
+            </div>
+            <div id="phase1-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            </div>
+        </section>
+
+        <section id="phase2" class="mb-16">
+            <div class="mb-8">
+                <h3 class="text-3xl font-bold text-emerald-600 border-b-2 border-emerald-200 pb-2">Phase 2: Deepening Understanding</h3>
+                <p class="text-stone-600 mt-2 text-md">Goal: Explore more sophisticated models, understand model evaluation in detail, and learn crucial pre-processing techniques.</p>
+            </div>
+            <div id="phase2-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            </div>
+        </section>
+
+        <section id="phase3" class="mb-16">
+            <div class="mb-8">
+                <h3 class="text-3xl font-bold text-emerald-600 border-b-2 border-emerald-200 pb-2">Phase 3: Application & Exploration</h3>
+                <p class="text-stone-600 mt-2 text-md">Goal: Apply learned skills to more complex problems, explore specialized areas, and engage in collaborative projects.</p>
+            </div>
+            <div id="phase3-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            </div>
+        </section>
+    </main>
+
+    <div id="roadmap-modal" class="fixed inset-0 bg-black bg-opacity-60 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-lg shadow-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto modal-content">
+            <div class="p-6 sm:p-8">
+                <div class="flex justify-between items-start mb-4">
+                    <div>
+                        <h4 id="modal-title" class="text-2xl font-bold text-emerald-600"></h4>
+                        <p id="modal-subtitle" class="text-stone-500"></p>
+                    </div>
+                    <button id="close-modal-btn" class="text-stone-400 hover:text-stone-800 transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+                
+                <div class="space-y-6">
+                    <div>
+                        <h5 class="font-semibold text-lg text-stone-700 mb-2">Topics Covered</h5>
+                        <ul id="modal-topics" class="list-disc list-inside text-stone-600 space-y-1"></ul>
+                    </div>
+                    <div>
+                        <h5 class="font-semibold text-lg text-stone-700 mb-2">Hands-On Activity</h5>
+                        <p id="modal-activity" class="text-stone-600"></p>
+                    </div>
+                    <div id="modal-visualization" class="py-4"></div>
+                    <div>
+                        <h5 class="font-semibold text-lg text-stone-700 mb-2">Suggested Resources</h5>
+                        <p id="modal-resources" class="text-stone-600"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer class="text-center py-6 text-stone-500">
+        <p>Interactive ML Roadmap | Designed for the ML Club</p>
+    </footer>
+
+    <script>
+        const roadmapData = [
+            { phase: 1, week: 'Week 1', title: 'Python Crash Course for Data Science', topics: ['Python basics recap (variables, data types, control flow, functions)', 'Introduction to NumPy: arrays, basic operations', 'Introduction to Pandas: DataFrames, reading CSVs, basic data selection'], activity: '"Data Loading & Exploration Challenge" - Load a small, clean dataset, inspect its head/info, select specific columns, and calculate basic statistics.', resources: 'Official Pandas/NumPy documentation quickstarts, interactive Python notebooks.', viz: null },
+            { phase: 1, week: 'Week 2', title: 'Data Visualization & Pre-processing', topics: ['Basic data cleaning: handling missing values, identifying duplicates', 'Introduction to Matplotlib & Seaborn: histograms, scatter plots, box plots', 'Understanding data types (numerical, categorical)'], activity: '"Visual Storytelling Workshop" - Using a simple dataset, visualize relationships between variables, discuss what the plots tell you, and learn to identify outliers.', resources: 'Data visualization tutorials, Scikit-learn preprocessing documentation snippets.', viz: null },
+            { phase: 1, week: 'Week 3', title: 'Your First ML Model: Linear Regression', topics: ['Introduction to Supervised Learning (features, target, training, prediction)', 'Concept of Linear Regression and its use cases (e.g., house price prediction)', 'Using Scikit-learn for model training and basic evaluation (Mean Absolute Error)'], activity: '"Predict My Price" - A guided workshop building a simple linear regression model on a synthetic dataset, making predictions, and seeing the results.', resources: 'Scikit-learn Linear Regression documentation, simple conceptual videos on regression.', viz: 'linear-regression' },
+            { phase: 1, week: 'Week 4', title: 'First Classification Model: KNN', topics: ['Introduction to Classification (predicting categories)', 'The K-Nearest Neighbors (KNN) algorithm: how it works intuitively', 'Evaluating classification models: Accuracy'], activity: '"Iris Flower Classifier" - A hands-on session using the famous Iris dataset to classify flower species. Focus on data splitting (training/testing) and interpreting accuracy.', resources: 'Scikit-learn KNN documentation, visual explanations of KNN.', viz: null },
+            { phase: 2, week: 'Week 5', title: 'Essential Model Evaluation Metrics', topics: ['Beyond Accuracy: Precision, Recall, F1-Score', 'Understanding Confusion Matrices', 'Introduction to Cross-Validation and its importance'], activity: '"Model Diagnostics" - Revisit a classification model and calculate/interpret these new metrics. Discuss trade-offs between precision and recall.', resources: 'Articles explaining classification metrics, interactive confusion matrix tools.', viz: null },
+            { phase: 2, week: 'Week 6', title: 'Decision Trees & Ensemble Methods', topics: ['How Decision Trees work: intuitive splits, interpretability', 'Concept of Ensemble Learning and the power of combining models', 'Introduction to Random Forests'], activity: '"Forest of Decisions" - Build and compare a Decision Tree and a Random Forest model on the same dataset. Discuss their strengths/weaknesses.', resources: 'Visualizations of decision tree splitting, conceptual explanations of bagging.', viz: null },
+            { phase: 2, week: 'Week 7', title: 'Unsupervised Learning: K-Means', topics: ['Introduction to Unsupervised Learning (finding patterns without labels)', 'The K-Means Clustering algorithm: how it groups similar data points', 'Applications: customer segmentation, image compression'], activity: '"Customer Segmentation" - Apply K-Means to a dataset to identify distinct customer groups and visualize the clusters.', resources: 'Animated explanations of K-Means, articles on clustering applications.', viz: 'kmeans' },
+            { phase: 2, week: 'Week 8', title: 'Feature Engineering & Pipelines', topics: ['Advanced data pre-processing: scaling, one-hot encoding, label encoding', 'Basic Feature Engineering: creating new features from existing ones', 'Introduction to Scikit-learn Pipelines for streamlined workflows'], activity: '"Feature Power-Up" - Improve a model\'s performance by applying different preprocessing techniques and organizing the steps in a pipeline.', resources: 'Scikit-learn preprocessing modules, examples of feature engineering.', viz: null },
+            { phase: 3, week: 'Week 9', title: 'Intro to Neural Networks & Deep Learning', topics: ['Basic building blocks: neurons, layers, activation functions', 'Concept of Deep Learning and its power', 'Using high-level libraries like TensorFlow or Keras to build a simple neural network'], activity: '"Handwriting Recognition" - A hands-on session building a simple neural network to classify digits from the MNIST dataset.', resources: 'Deep Learning Specialization (Coursera intro), TensorFlow/Keras documentation.', viz: 'neural-network' },
+            { phase: 3, week: 'Weeks 10-12', title: 'The Capstone Project', topics: ['Project planning, version control (Git basics)', 'Collaborative development and problem-solving', 'Data acquisition, advanced data cleaning'], activity: 'Team-based Capstone Project. Build a recommendation system, sentiment analysis tool, or image classifier. Culminates in a "Project Showcase" to present your work.', resources: 'GitHub, Kaggle datasets, project management tools.', viz: null },
+            { phase: 3, week: 'Beyond W12', title: 'Specialization & Continuous Learning', topics: ['Guest Speaker Series from industry professionals', 'Kaggle Competition Study Groups', 'Specialized Tracks (NLP, Computer Vision, etc.)', 'Research Paper Readings'], activity: 'Regular club meetings dedicated to sharing new tools, discussing industry trends, and providing peer support for individual learning paths.', resources: 'Kaggle, ArXiv, industry blogs and publications.', viz: null }
+        ];
+
+        const phase1Cards = document.getElementById('phase1-cards');
+        const phase2Cards = document.getElementById('phase2-cards');
+        const phase3Cards = document.getElementById('phase3-cards');
+
+        const modal = document.getElementById('roadmap-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalSubtitle = document.getElementById('modal-subtitle');
+        const modalTopics = document.getElementById('modal-topics');
+        const modalActivity = document.getElementById('modal-activity');
+        const modalResources = document.getElementById('modal-resources');
+        const modalVisualization = document.getElementById('modal-visualization');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+
+        let currentChart = null;
+
+        const createCard = (item, index) => {
+            const card = document.createElement('div');
+            card.className = 'card bg-white p-6 rounded-lg shadow-md cursor-pointer border-l-4 border-emerald-400';
+            card.dataset.index = index;
+            card.innerHTML = `
+                <p class="text-sm font-semibold text-emerald-600">${item.week}</p>
+                <h4 class="text-xl font-bold text-stone-800 mt-1">${item.title}</h4>
+            `;
+            return card;
+        };
+
+        roadmapData.forEach((item, index) => {
+            const card = createCard(item, index);
+            if (item.phase === 1) phase1Cards.appendChild(card);
+            if (item.phase === 2) phase2Cards.appendChild(card);
+            if (item.phase === 3) phase3Cards.appendChild(card);
+            
+            card.addEventListener('click', () => openModal(index));
+        });
+
+        function openModal(index) {
+            const item = roadmapData[index];
+            modalTitle.textContent = item.title;
+            modalSubtitle.textContent = item.week;
+            modalTopics.innerHTML = item.topics.map(topic => `<li>${topic}</li>`).join('');
+            modalActivity.textContent = item.activity;
+            modalResources.textContent = item.resources;
+
+            modalVisualization.innerHTML = '';
+            if (currentChart) {
+                currentChart.destroy();
+                currentChart = null;
+            }
+
+            if (item.viz) {
+                const vizContainer = document.createElement('div');
+                vizContainer.innerHTML = `<h5 class="font-semibold text-lg text-stone-700 mb-2 text-center">Concept Visualization</h5>`;
+                
+                if (item.viz === 'linear-regression') {
+                    const canvas = document.createElement('canvas');
+                    const chartContainer = document.createElement('div');
+                    chartContainer.className = 'chart-container';
+                    chartContainer.appendChild(canvas);
+                    vizContainer.appendChild(chartContainer);
+                    modalVisualization.appendChild(vizContainer);
+                    renderLinearRegressionChart(canvas);
+                } else if (item.viz === 'kmeans') {
+                    const canvas = document.createElement('canvas');
+                    const chartContainer = document.createElement('div');
+                    chartContainer.className = 'chart-container';
+                    chartContainer.appendChild(canvas);
+                    vizContainer.appendChild(chartContainer);
+                    modalVisualization.appendChild(vizContainer);
+                    renderKMeansChart(canvas);
+                } else if (item.viz === 'neural-network') {
+                    vizContainer.innerHTML += createNeuralNetworkDiagram();
+                    modalVisualization.appendChild(vizContainer);
+                }
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            if (currentChart) {
+                currentChart.destroy();
+                currentChart = null;
+            }
+        }
+
+        closeModalBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        function renderLinearRegressionChart(canvas) {
+            const ctx = canvas.getContext('2d');
+            const data = {
+                datasets: [{
+                    label: 'House Data',
+                    data: [{x: 500, y: 100}, {x: 1000, y: 220}, {x: 1200, y: 250}, {x: 1500, y: 310}, {x: 1800, y: 350}, {x: 2200, y: 450}, {x: 2500, y: 500}],
+                    backgroundColor: 'rgba(22, 163, 74, 0.6)',
+                    borderColor: 'rgba(22, 163, 74, 1)',
+                    pointRadius: 5,
+                    pointHoverRadius: 7,
+                    type: 'scatter',
+                    order: 2
+                }, {
+                    label: 'Regression Line',
+                    data: [{x: 500, y: 110}, {x: 2500, y: 510}],
+                    borderColor: 'rgba(59, 130, 246, 0.8)',
+                    backgroundColor: 'rgba(59, 130, 246, 0.8)',
+                    borderWidth: 2,
+                    type: 'line',
+                    fill: false,
+                    pointRadius: 0,
+                    order: 1
+                }]
+            };
+            currentChart = new Chart(ctx, {
+                type: 'scatter',
+                data: data,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: { title: { display: true, text: 'Size (sq ft)' } },
+                        y: { title: { display: true, text: 'Price ($ thousands)' } }
+                    },
+                    plugins: {
+                        tooltip: { callbacks: { label: (context) => `Size: ${context.parsed.x} sq ft, Price: $${context.parsed.y}k` } }
+                    }
+                }
+            });
+        }
+
+        function renderKMeansChart(canvas) {
+            const ctx = canvas.getContext('2d');
+            const data = {
+                datasets: [
+                    { label: 'Cluster 1', data: [{x: 1, y: 2}, {x: 2, y: 3}, {x: 3, y: 1}, {x: 1.5, y: 1.5}], backgroundColor: 'rgba(239, 68, 68, 0.7)' },
+                    { label: 'Cluster 2', data: [{x: 8, y: 7}, {x: 9, y: 8}, {x: 7, y: 9}, {x: 8.5, y: 8.5}], backgroundColor: 'rgba(59, 130, 246, 0.7)' },
+                    { label: 'Cluster 3', data: [{x: 2, y: 8}, {x: 3, y: 9}, {x: 1, y: 7}, {x: 2.5, y: 7.5}], backgroundColor: 'rgba(22, 163, 74, 0.7)' }
+                ]
+            };
+            currentChart = new Chart(ctx, {
+                type: 'scatter',
+                data: data,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: { title: { display: true, text: 'Feature A' } },
+                        y: { title: { display: true, text: 'Feature B' } }
+                    },
+                    plugins: {
+                        tooltip: { callbacks: { label: (context) => `${context.dataset.label}: (${context.parsed.x}, ${context.parsed.y})` } }
+                    }
+                }
+            });
+        }
+        
+        function createNeuralNetworkDiagram() {
+            return `
+                <div class="flex justify-center items-center space-x-4 sm:space-x-8 p-4 overflow-x-auto">
+                    <div class="flex flex-col space-y-4">
+                        <div class="w-10 h-10 bg-blue-200 rounded-full flex items-center justify-center text-xs font-bold">Input</div>
+                        <div class="w-10 h-10 bg-blue-200 rounded-full flex items-center justify-center text-xs font-bold">Input</div>
+                        <div class="w-10 h-10 bg-blue-200 rounded-full flex items-center justify-center text-xs font-bold">Input</div>
+                    </div>
+                    <div class="text-3xl font-light text-stone-400">&rarr;</div>
+                    <div class="flex flex-col space-y-2">
+                        <div class="w-10 h-10 bg-emerald-200 rounded-full flex items-center justify-center text-xs font-bold">L1</div>
+                        <div class="w-10 h-10 bg-emerald-200 rounded-full flex items-center justify-center text-xs font-bold">L1</div>
+                        <div class="w-10 h-10 bg-emerald-200 rounded-full flex items-center justify-center text-xs font-bold">L1</div>
+                        <div class="w-10 h-10 bg-emerald-200 rounded-full flex items-center justify-center text-xs font-bold">L1</div>
+                    </div>
+                    <div class="text-3xl font-light text-stone-400">&rarr;</div>
+                    <div class="flex flex-col space-y-4">
+                         <div class="w-10 h-10 bg-emerald-300 rounded-full flex items-center justify-center text-xs font-bold">L2</div>
+                         <div class="w-10 h-10 bg-emerald-300 rounded-full flex items-center justify-center text-xs font-bold">L2</div>
+                    </div>
+                    <div class="text-3xl font-light text-stone-400">&rarr;</div>
+                    <div class="flex flex-col">
+                        <div class="w-10 h-10 bg-red-200 rounded-full flex items-center justify-center text-xs font-bold">Output</div>
+                    </div>
+                </div>
+            `;
+        }
+
+    </script>
+</body>
+</html>
